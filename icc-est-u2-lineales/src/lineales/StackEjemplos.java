@@ -9,6 +9,60 @@ public class StackEjemplos {
         runEjemplo1();
         runEjemplo2();
         runEjemplo3();
+        runEjemplo4();
+    }
+
+
+//ejemplo tarea true or false
+
+    private void runEjemplo4() {
+        System.out.println("\nE4 -> validador ");
+        
+        String cadena = "{[()]}";
+        boolean valido =true;
+
+        Stack <Character> s = new Stack<>();
+        for (char c : cadena.toCharArray()) {
+
+            if(c == '('|| c == '[' || c == '{' ){
+                s.push(c);
+
+            
+            
+        }
+
+        if(c ==')'|| c ==']'|| c =='}'){
+            if(s.isEmpty()){
+                valido=false;
+                break;
+
+                
+                
+            }
+            char u = s.pop();
+
+            if(c==')'&& u!='('||c==']'&& u!='['||c=='}'&&u!='{'){
+                valido=false;
+                break;
+            }
+
+
+            
+        }
+        
+        
+
+        }
+
+        if(valido&&s.isEmpty()){
+            System.out.println(true);
+        }else{
+            System.out.println(false);
+        }
+        
+
+    
+
     }
 
 
@@ -24,6 +78,12 @@ public class StackEjemplos {
         stack.push(new Person(4,"juan",30));
 
         System.out.println("pila\t" +stack);
+        Person p = stack.pop();
+        stack.pop();
+        System.out.println(stack.pop());
+        Person p2 = stack.peek();
+        stack.push(p);
+        System.out.println("tamanio\t"+stack.size());
 
     }
 
